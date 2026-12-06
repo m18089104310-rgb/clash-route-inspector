@@ -23,6 +23,14 @@
 
 ## 快速开始
 
+### 方式一：直接下载 Release 成品包（推荐，最省事）
+
+1. 前往本仓库右侧的 [Releases 页面](https://github.com/m18089104310-rgb/clash-route-inspector/releases/latest)，下载最新的 `clash-route-inspector-*-win.zip`。
+2. 解压到任意目录，直接双击里面的 `Clash分流助手.exe` 即可使用（已预装依赖，无需克隆或执行 `npm install`）。
+3. 可右键 `Clash分流助手.exe` 创建桌面快捷方式或固定到任务栏。
+
+### 方式二：从源码安装并编译
+
 ```powershell
 # 1. 克隆仓库并安装依赖
 git clone https://github.com/m18089104310-rgb/clash-route-inspector.git
