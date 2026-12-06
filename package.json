@@ -1,0 +1,15 @@
+{
+  "name": "clash-route-inspector",
+  "version": "1.1.0",
+  "description": "Local lightweight desktop/web tool for Clash Verge Rev (Mihomo) to inspect URL routing, adjust rules, persist to profile overrides, and hot-reload.",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "build-exe": "powershell -NoProfile -ExecutionPolicy Bypass -File build-exe.ps1",
+    "setup": "powershell -NoProfile -ExecutionPolicy Bypass -File build-exe.ps1 -CreateShortcut"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

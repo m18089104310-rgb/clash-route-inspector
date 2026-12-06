@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clash 分流助手 · Route Inspector</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h1 class="brand-title">Clash 分流助手</h1>
+          <p class="brand-sub">网址节点诊断 · 规则一键写入 · Mihomo 热重载</p>
+        </div>
+      </div>
+
+      <div class="status-pills" id="statusPills">
+        <span class="pill" id="pillKernel">
+          <span class="dot dot-warn"></span>
+          <span>正在连接内核...</span>
+        </span>
+        <span class="pill" id="pillProfile">订阅: --</span>
+        <span class="pill" id="pillPort">端口: --</span>
+        <div class="selector-wrap" id="selectorQuickBar"></div>
+        <button class="icon-btn" id="btnRefresh" title="刷新状态与配置">↻</button>
+        <button class="icon-btn" id="btnTheme" title="切换浅色/深色主题">◐</button>
+      </div>
+    </header>
+
+    <div class="banner-error hidden" id="globalError"></div>
+
+    <main class="main-grid">
+      <!-- Left Column: Probe & Results -->
+      <section class="panel probe-panel">
+        <div class="card input-card">
+          <div class="card-head">
+            <h2>输入网址或域名检测分流</h2>
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkBatch" />
+              <span>批量多行模式</span>
+            </label>
+          </div>
+
+          <div class="input-row" id="singleInputRow">
+            <input
+              type="text"
+              id="urlInput"
+              class="text-input"
+              placeholder="输入网址或域名，例如 https://github.com 或 bilibili.com（回车检测）"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="btn btn-primary" id="btnProbe">检测分流</button>
+            <button class="btn btn-secondary" id="btnScanPage" title="拉取该网页并扫描其中引用的第三方/CDN域名">扫描页面域名</button>
+          </div>
+
+          <div class="batch-row hidden" id="batchInputRow">
+            <textarea
+              id="batchInput"
+              class="textarea-input"
+              rows="4"
+              placeholder="每行输入一个网址或域名，例如：&#10;github.com&#10;www.baidu.com&#10;openai.com"
+              spellcheck="false"
+            ></textarea>
+            <div class="batch-actions">
+              <button class="btn btn-primary" id="btnBatchProbe">批量检测全部</button>
+              <button class="btn btn-ghost" id="btnClearBatch">清空</button>
+            </div>
+          </div>
+
+          <div class="quick-examples">
+            <span class="muted">快速测试：</span>
+            <button class="chip" data-url="https://github.com">github.com</button>
+            <button class="chip" data-url="https://www.baidu.com">baidu.com</button>
+            <button class="chip" data-url="https://chatgpt.com">chatgpt.com</button>
+            <button class="chip" data-url="https://www.google.com">google.com</button>
+            <button class="chip" data-url="https://adservice.google.com">adservice.google.com</button>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <div class="results-title-wrap">
+            <h2>探测结果</h2>
+            <span class="count-badge" id="resultsCount">0</span>
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-ghost btn-sm hidden" id="btnReprobeAll">全部重测</button>
+            <button class="btn btn-ghost btn-sm hidden" id="btnClearResults">清空结果</button>
+          </div>
+        </div>
+
+        <div id="resultsList" class="results-list">
+          <div class="empty-state">
+            <div class="empty-icon">🧭</div>
+            <p class="empty-title">在上方输入任意网址开始检测</p>
+            <p class="empty-desc">
+              工具会通过本地代理发起轻量探测，直接从 Mihomo 内核读取真实命中的规则与出口节点。<br />
+              如果不满意，可在结果卡片里直接选择目标策略，自动预检并写入当前订阅的本地规则扩展文件。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Local Custom Rules Manager -->
+      <aside class="panel rules-panel">
+        <div class="card rules-card">
+          <div class="card-head">
+            <div>
+              <h2>已写入的自定义规则</h2>
+              <p class="file-hint" id="rulesFilePath">读取中...</p>
+            </div>
+            <span class="count-badge" id="rulesCount">0</span>
+          </div>
+
+          <div class="rules-note">
+            写入当前订阅专属 <code>prepend</code> 列表，优先级最高，<strong>更新订阅不会被覆盖</strong>，且不影响 3x-ui 服务端规则。
+          </div>
+
+          <div class="manual-add">
+            <select id="manualType" class="select-sm">
+              <option value="DOMAIN-SUFFIX">DOMAIN-SUFFIX</option>
+              <option value="DOMAIN">DOMAIN</option>
+              <option value="DOMAIN-KEYWORD">DOMAIN-KEYWORD</option>
+              <option value="IP-CIDR">IP-CIDR</option>
+            </select>
+            <input type="text" id="manualMatch" class="input-sm" placeholder="如 example.com" spellcheck="false" />
+            <select id="manualPolicy" class="select-sm"></select>
+            <button class="btn btn-primary btn-sm" id="btnManualAdd">添加</button>
+          </div>
+
+          <div id="rulesList" class="rules-list">
+            <div class="empty-mini">暂无自定义规则</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
