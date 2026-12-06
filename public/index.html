@@ -37,7 +37,10 @@
       <section class="panel probe-panel">
         <div class="card input-card">
           <div class="card-head">
-            <h2>输入网址或域名检测分流</h2>
+            <div>
+              <h2>① 网址探测与一键添加（推荐）</h2>
+              <p class="section-hint">输入网址先测当前走哪个节点，不满意可在下方结果卡片里<strong>一键切换并写入</strong></p>
+            </div>
             <label class="toggle-inline">
               <input type="checkbox" id="chkBatch" />
               <span>批量多行模式</span>
@@ -109,26 +112,29 @@
         <div class="card rules-card">
           <div class="card-head">
             <div>
-              <h2>已写入的自定义规则</h2>
+              <h2>② 已写入的本地规则（管理 / 手动添加）</h2>
               <p class="file-hint" id="rulesFilePath">读取中...</p>
             </div>
             <span class="count-badge" id="rulesCount">0</span>
           </div>
 
           <div class="rules-note">
-            写入当前订阅专属 <code>prepend</code> 列表，优先级最高，<strong>更新订阅不会被覆盖</strong>，且不影响 3x-ui 服务端规则。
+            写入当前订阅专属 <code>prepend</code> 列表，优先匹配这些本地规则；未命中仍按原订阅分流，<strong>更新订阅不会被覆盖</strong>。
           </div>
 
-          <div class="manual-add">
-            <select id="manualType" class="select-sm">
-              <option value="DOMAIN-SUFFIX">DOMAIN-SUFFIX</option>
-              <option value="DOMAIN">DOMAIN</option>
-              <option value="DOMAIN-KEYWORD">DOMAIN-KEYWORD</option>
-              <option value="IP-CIDR">IP-CIDR</option>
-            </select>
-            <input type="text" id="manualMatch" class="input-sm" placeholder="如 example.com" spellcheck="false" />
-            <select id="manualPolicy" class="select-sm"></select>
-            <button class="btn btn-primary btn-sm" id="btnManualAdd">添加</button>
+          <div class="manual-box">
+            <div class="manual-box-title">手动添加规则（已明确域名时可直接填，无需先探测）</div>
+            <div class="manual-add">
+              <select id="manualType" class="select-sm" title="选择规则匹配范围">
+                <option value="DOMAIN-SUFFIX">主域名及子域名 (SUFFIX)</option>
+                <option value="DOMAIN">仅当前精确域名 (DOMAIN)</option>
+                <option value="DOMAIN-KEYWORD">域名包含关键词 (KEYWORD)</option>
+                <option value="IP-CIDR">IP 地址或网段 (IP-CIDR)</option>
+              </select>
+              <input type="text" id="manualMatch" class="input-sm" placeholder="输入域名或 IP，如 example.com" spellcheck="false" />
+              <select id="manualPolicy" class="select-sm" title="选择目标策略或节点"></select>
+              <button class="btn btn-primary btn-sm" id="btnManualAdd">手动添加</button>
+            </div>
           </div>
 
           <div id="rulesList" class="rules-list">
